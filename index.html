@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anneler Günün Kutlu Olsun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #f4b6c8;
+      --pink-soft: #fde8ee;
+      --lilac: #d9c4f2;
+      --cream: #fff7e8;
+      --white: #ffffff;
+      --rose: #bc5d79;
+      --text: #65445a;
+      --shadow: 0 24px 70px rgba(149, 79, 112, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family: "Poppins", sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.9) 0 12%, transparent 24%),
+        radial-gradient(circle at 88% 12%, rgba(217, 196, 242, 0.42) 0 13%, transparent 28%),
+        linear-gradient(135deg, var(--cream) 0%, var(--pink-soft) 48%, #f7efff 100%);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      padding: 32px 18px;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    /* JavaScript ile eklenen kalpler bu katmanda süzülür. */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      top: -40px;
+      color: rgba(188, 93, 121, 0.34);
+      animation: fall linear forwards;
+      filter: drop-shadow(0 8px 12px rgba(188, 93, 121, 0.15));
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -50px, 0) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(180deg);
+        opacity: 0;
+      }
+    }
+
+    .hero {
+      width: min(100%, 980px);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 38px;
+      align-items: center;
+      padding: clamp(24px, 5vw, 54px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .photo-wrap {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: min(78vw, 330px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      padding: 12px;
+      background: linear-gradient(145deg, var(--white), var(--lilac), var(--pink));
+      box-shadow: 0 18px 42px rgba(126, 80, 118, 0.22);
+    }
+
+    .photo-frame::before,
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: 0 10px 28px rgba(188, 93, 121, 0.12);
+    }
+
+    .photo-frame::before {
+      width: 72px;
+      height: 72px;
+      right: -10px;
+      top: 24px;
+    }
+
+    .photo-frame::after {
+      width: 42px;
+      height: 42px;
+      left: 8px;
+      bottom: 20px;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border: 8px solid rgba(255, 255, 255, 0.9);
+      border-radius: inherit;
+    }
+
+    .content {
+      text-align: left;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--rose);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 700px;
+      color: #9e4566;
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(3.2rem, 9vw, 6.5rem);
+      line-height: 0.92;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 560px;
+      margin-top: 22px;
+      color: #76536a;
+      font-size: clamp(1rem, 2.4vw, 1.22rem);
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .message-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 26px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--white);
+      background: linear-gradient(135deg, #c86383, #a66fd5);
+      box-shadow: 0 14px 30px rgba(188, 93, 121, 0.3);
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .message-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(166, 111, 213, 0.34);
+    }
+
+    .message-button:focus-visible,
+    .close-button:focus-visible {
+      outline: 3px solid rgba(166, 111, 213, 0.38);
+      outline-offset: 4px;
+    }
+
+    .note {
+      display: flex;
+      align-items: center;
+      color: #876579;
+      font-size: 0.9rem;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(74, 43, 67, 0.34);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+      z-index: 10;
+    }
+
+    .modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter {
+      position: relative;
+      width: min(100%, 620px);
+      max-height: min(84vh, 680px);
+      overflow-y: auto;
+      padding: clamp(28px, 5vw, 48px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 247, 232, 0.96)),
+        repeating-linear-gradient(0deg, transparent 0 34px, rgba(188, 93, 121, 0.06) 35px 36px);
+      box-shadow: 0 28px 80px rgba(58, 32, 54, 0.28);
+      transform: translateY(18px) scale(0.98);
+      transition: transform 260ms ease;
+    }
+
+    .modal.is-open .letter {
+      transform: translateY(0) scale(1);
+    }
+
+    .close-button {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      color: #9e4566;
+      background: rgba(244, 182, 200, 0.28);
+      cursor: pointer;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .letter h2 {
+      padding-right: 42px;
+      color: #9e4566;
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(2.6rem, 8vw, 4.5rem);
+      line-height: 1;
+    }
+
+    .letter p {
+      margin-top: 20px;
+      color: #67485b;
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .signature {
+      display: block;
+      margin-top: 28px;
+      color: #9e4566;
+      font-family: "Dancing Script", cursive;
+      font-size: 2.2rem;
+      text-align: right;
+    }
+
+    @media (max-width: 780px) {
+      .page {
+        padding: 20px 14px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 26px;
+        border-radius: 22px;
+        text-align: center;
+      }
+
+      .content {
+        text-align: center;
+      }
+
+      .eyebrow,
+      .actions {
+        justify-content: center;
+      }
+
+      .subtitle {
+        margin-inline: auto;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .hero {
+        padding: 22px 16px 26px;
+      }
+
+      .photo-frame {
+        width: min(74vw, 255px);
+        padding: 9px;
+      }
+
+      .actions {
+        width: 100%;
+      }
+
+      .message-button {
+        width: 100%;
+        padding-inline: 18px;
+      }
+
+      .note {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="hero" aria-label="Anneler Günü kutlama kartı">
+      <div class="photo-wrap">
+        <figure class="photo-frame">
+          <!-- Fotoğrafı değiştirmek için aşağıdaki src değerini kendi fotoğraf linkin veya dosya adınla değiştir. -->
+          <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=85" alt="Anne ve çocuğunu temsil eden sevgi dolu bir fotoğraf" />
+        </figure>
+      </div>
+
+      <div class="content">
+        <p class="eyebrow">Kalbimden küçük bir hediye</p>
+        <h1>Anneler Günün Kutlu Olsun Canım Annem!</h1>
+        <p class="subtitle">Senin için küçük bir sürpriz hazırladım...</p>
+
+        <div class="actions">
+          <button class="message-button" type="button" data-open-modal>
+            <span aria-hidden="true">♡</span>
+            Mesajı Oku
+          </button>
+          <p class="note">Bugün de, her gün de iyi ki varsın.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="letter-title" aria-hidden="true" data-modal>
+    <article class="letter">
+      <button class="close-button" type="button" aria-label="Mesajı kapat" data-close-modal>×</button>
+      <h2 id="letter-title">Canım Annem,</h2>
+      <!-- Mektup metnini buradan kolayca değiştirebilirsin. -->
+      <p>
+        Hayatımın en güzel taraflarında hep senin emeğin, sevgin ve sabrın var.
+        Bana iyi kalpli olmayı, güçlü durmayı ve en zor günlerde bile umut etmeyi
+        öğrettin. Varlığın ev gibi; sıcak, güvenli ve her zaman huzur dolu.
+      </p>
+      <p>
+        Bugün sana teşekkür etmek için küçük bir bahane sadece. Aslında her gün,
+        bana kattığın güzellikleri ve sevgini kalbimde taşıyorum. İyi ki benim
+        annemsin. Seni çok seviyorum.
+      </p>
+      <span class="signature">Sevgiyle...</span>
+    </article>
+  </div>
+
+  <script>
+    const heartsLayer = document.querySelector(".floating-hearts");
+    const modal = document.querySelector("[data-modal]");
+    const openModalButton = document.querySelector("[data-open-modal]");
+    const closeModalButton = document.querySelector("[data-close-modal]");
+
+    // Arka planda yumuşak tempoda süzülen kalpler üretir.
+    function createHeart() {
+      const heart = document.createElement("span");
+      const size = Math.random() * 18 + 12;
+      const duration = Math.random() * 7 + 8;
+      const drift = (Math.random() - 0.5) * 180;
+
+      heart.className = "heart";
+      heart.textContent = Math.random() > 0.35 ? "♡" : "♥";
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${size}px`;
+      heart.style.animationDuration = `${duration}s`;
+      heart.style.setProperty("--drift", `${drift}px`);
+
+      heartsLayer.appendChild(heart);
+      heart.addEventListener("animationend", () => heart.remove());
+    }
+
+    setInterval(createHeart, 650);
+
+    function openModal() {
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      closeModalButton.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      openModalButton.focus();
+    }
+
+    openModalButton.addEventListener("click", openModal);
+    closeModalButton.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
